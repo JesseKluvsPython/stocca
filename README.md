@@ -1,4 +1,4 @@
-# Stocca ⚽📈
+# Stocca 
 
 **A virtual stock exchange for real-world football players.** Users buy and sell
 fractional or whole shares in 60 real players. Prices move for two reasons:
