@@ -94,8 +94,10 @@ def simulate_matchday(players: list[SimPlayer], when: datetime, rng: random.Rand
         while len(teams) >= 2 and rng.random() < 0.75:
             home, away = teams.pop(), teams.pop()
             fixtures.append((home, away, away))
-        for team in teams:
-            fixtures.append((team, None, rng.choice(OPPONENTS.get(league, ["Opponent FC"]))))
+        pool = list(OPPONENTS.get(league, ["Opponent FC"]))
+        rng.shuffle(pool)
+        for i, team in enumerate(teams):  # each leftover club gets a different opponent
+            fixtures.append((team, None, pool[i % len(pool)]))
 
     out: list[PerformanceInput] = []
     for home, away, opponent_name in fixtures:

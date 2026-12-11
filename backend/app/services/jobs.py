@@ -75,7 +75,7 @@ async def demo_bot_trade(rng: random.Random | None = None) -> None:
         await session.commit()
 
         try:
-            if holdings and (cash < 200 or rng.random() < 0.42):
+            if holdings and (cash < 200 or rng.random() < 0.5):
                 h = rng.choice(holdings)
                 qty = (Decimal(h.quantity) * Decimal(str(rng.uniform(0.1, 0.6)))).quantize(Decimal("0.01"))
                 if qty <= 0:
